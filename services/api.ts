@@ -3,14 +3,16 @@
 // Safe access to import.meta.env (Vite)
 const API_URL = (() => {
   try {
-    // Vite fornisce import.meta.env
-    if (typeof import.meta !== 'undefined' && (import.meta as any).env) {
-      return (import.meta as any).env.VITE_API_URL || 'http://localhost:3000';
+    // In produzione (build) o se specificato, usa path relativo o URL custom
+    if (import.meta.env.PROD) {
+      return import.meta.env.VITE_API_URL || ''; // Empty string = relative path (same domain)
     }
+    // In development usa localhost
+    return import.meta.env.VITE_API_URL || 'http://localhost:3000';
   } catch (e) {
-    // Fallback se import.meta non disponibile
+    // Fallback sicuro
+    return '';
   }
-  return 'http://localhost:3000';
 })();
 
 let authToken: string | null = null;
