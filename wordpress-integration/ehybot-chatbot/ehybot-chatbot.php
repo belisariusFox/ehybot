@@ -200,7 +200,7 @@ class EhyBot_Chatbot {
      * Authenticate user with EhyBot API
      */
     private function authenticate_user($email, $password) {
-        $api_url = 'https://api.ehybot.com'; // Default API URL
+        $api_url = 'https://ehybot.com'; // Default API URL
         
         $response = wp_remote_post($api_url . '/api/auth/login', array(
             'headers' => array('Content-Type' => 'application/json'),
@@ -243,7 +243,7 @@ class EhyBot_Chatbot {
      * Fetch user's chatbots
      */
     private function fetch_chatbots($token, $company_id) {
-        $api_url = 'https://api.ehybot.com';
+        $api_url = 'https://ehybot.com';
         
         $response = wp_remote_get($api_url . '/api/chatbots?companyId=' . $company_id, array(
             'headers' => array(
@@ -362,6 +362,7 @@ class EhyBot_Chatbot {
             <?php else: ?>
                 <div class="notice notice-warning inline">
                     <p>⚠️ <strong>Non connesso</strong> - Inserisci le tue credenziali EhyBot per iniziare.</p>
+                    <p>Non hai un account? <a href="https://ehybot.com/register" target="_blank" style="text-decoration: none;"><strong>👉 Registrati gratuitamente su EhyBot.com</strong></a></p>
                 </div>
             <?php endif; ?>
             
@@ -459,7 +460,7 @@ class EhyBot_Chatbot {
         );
         
         wp_localize_script('ehybot-chatbot', 'botNexusConfig', array(
-            'apiUrl' => 'https://api.ehybot.com',
+            'apiUrl' => 'https://ehybot.com',
             'accessToken' => isset($options['access_token']) ? $options['access_token'] : '',
             'companyId' => isset($options['company_id']) ? $options['company_id'] : '',
             'chatbotId' => isset($options['chatbot_id']) ? $options['chatbot_id'] : '',

@@ -24,7 +24,10 @@ RUN npm ci --only=production
 
 # Copy built files
 COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/src/db/schema.sql ./src/db/schema.sql
+# Copy public assets (widget.js, plugin zip)
+COPY --from=builder /app/public ./public
 
 # Create uploads directory
 RUN mkdir -p uploads && chown -R node:node uploads

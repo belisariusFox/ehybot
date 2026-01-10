@@ -6,6 +6,10 @@ CREATE TABLE IF NOT EXISTS users (
   email VARCHAR(255) UNIQUE NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
   name VARCHAR(255),
+  avatar_url TEXT,
+  avatar_type VARCHAR(50) DEFAULT 'initials',
+  avatar_icon VARCHAR(50),
+  avatar_color VARCHAR(50),
   created_at TIMESTAMP DEFAULT NOW(),
   updated_at TIMESTAMP DEFAULT NOW()
 );

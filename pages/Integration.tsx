@@ -70,15 +70,23 @@ const Integration: React.FC<IntegrationProps> = ({ botConfig }) => {
           </p>
 
           <div className="space-y-4">
+            <a
+              href={`${typeof window !== 'undefined' ? window.location.origin : ''}/backend/public/ehybot-plugin.zip`}
+              className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
+              download
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+              Scarica Plugin WordPress
+            </a>
+
             <div className="bg-slate-50 p-3 rounded-lg border border-slate-100">
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">La tua Bot Key</p>
-              <code className="text-blue-600 font-mono font-bold">{botConfig.publicKey}</code>
+              <code className="text-blue-600 font-mono font-bold block">{botConfig.publicKey}</code>
             </div>
 
             <div className="text-sm space-y-2 text-slate-700">
-              <p>1. Scarica e installa il plugin <strong>EhyBot Chatbot</strong>.</p>
-              <p>2. Vai nelle impostazioni del plugin in WordPress.</p>
-              <p>3. Incolla la tua <strong>Bot Key</strong> qui sopra.</p>
+              <p>1. Scarica e installa il plugin su WordPress.</p>
+              <p>2. Incolla la tua <strong>Bot Key</strong> nelle impostazioni.</p>
             </div>
           </div>
         </div>
