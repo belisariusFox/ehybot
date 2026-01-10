@@ -40,7 +40,17 @@
         },
         "chart": {
             "title": "Volume Conversazioni (Ultimi 7 Giorni)"
-        }
+        },
+        "onboarding": {
+            "title": "🚀 Per iniziare:",
+            "step1_title": "Carica le tue Risorse",
+            "step1_desc": "Vai su Risorse Dati e carica PDF o link.",
+            "step2_title": "Testa il Bot",
+            "step2_desc": "Verifica le risposte nella Chat di Test.",
+            "step3_title": "Metti Online",
+            "step3_desc": "Copia lo snippet o scarica il plugin."
+        },
+        "welcome_first": "Benvenuto a bordo"
     },
     "languages": {
         "it": "IT",

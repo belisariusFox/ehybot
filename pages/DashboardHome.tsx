@@ -113,11 +113,51 @@ const DashboardHome: React.FC<DashboardProps> = ({ documents, botConfig, user })
     ? stats.weeklyData.map(d => ({ name: d.day, chats: d.count }))
     : defaultDays.map(d => ({ name: d, chats: 0 }));
 
+  // Check if user is "new" (created less than 1 hour ago)
+  const isNewUser = user?.created_at && (new Date().getTime() - new Date(user.created_at).getTime()) < 60 * 60 * 1000;
+
+  // Show onboarding if no documents
+  const showOnboarding = documents.length === 0;
+
   return (
     <div className="space-y-8">
+      {/* Onboarding Banner */}
+      {showOnboarding && (
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-xl p-6 mb-6">
+          <h2 className="text-xl font-bold text-slate-800 mb-4">{t('dashboard.onboarding.title')}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="/#/documents" className="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all group">
+              <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <HardDrive size={20} />
+              </div>
+              <h3 className="font-bold text-slate-900 mb-1">{t('dashboard.onboarding.step1_title')}</h3>
+              <p className="text-sm text-slate-600">{t('dashboard.onboarding.step1_desc')}</p>
+            </a>
+
+            <a href="/#/test-chat" className="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-green-400 hover:shadow-md transition-all group">
+              <div className="w-10 h-10 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <MessageSquare size={20} />
+              </div>
+              <h3 className="font-bold text-slate-900 mb-1">{t('dashboard.onboarding.step2_title')}</h3>
+              <p className="text-sm text-slate-600">{t('dashboard.onboarding.step2_desc')}</p>
+            </a>
+
+            <a href="/#/integration" className="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-purple-400 hover:shadow-md transition-all group">
+              <div className="w-10 h-10 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <Zap size={20} />
+              </div>
+              <h3 className="font-bold text-slate-900 mb-1">{t('dashboard.onboarding.step3_title')}</h3>
+              <p className="text-sm text-slate-600">{t('dashboard.onboarding.step3_desc')}</p>
+            </a>
+          </div>
+        </div>
+      )}
+
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">{t('dashboard.welcome')}{user?.name ? `, ${user.name}` : ''}!</h1>
+          <h1 className="text-3xl font-bold text-slate-900">
+            {isNewUser ? t('dashboard.welcome_first') : t('dashboard.welcome')}{user?.name ? `, ${user.name}` : ''}!
+          </h1>
           <p className="text-slate-500 mt-1">{t('dashboard.bot_stats', { name: botConfig.name })}</p>
         </div>
         <div className="bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2">
