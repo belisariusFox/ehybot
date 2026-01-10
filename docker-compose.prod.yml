@@ -25,6 +25,8 @@ services:
       - ./deploy/ssl:/etc/nginx/ssl:ro
       # Configurazione Nginx custom
       - ./deploy/nginx.prod.conf:/etc/nginx/conf.d/default.conf:ro
+      # File password per basic auth (se presente)
+      - ./deploy/.htpasswd:/etc/nginx/conf.d/.htpasswd:ro
     networks:
       - ehybot-network
     restart: always

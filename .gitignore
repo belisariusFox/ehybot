@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Production secrets - NEVER COMMIT THESE!
+.env.production
+.env.prod
+deploy/ssl/*.pem
+deploy/ssl/*.key
+deploy/ssl/*.crt
+backups/
