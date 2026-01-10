@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { BotConfig, Document, User } from '../types';
 import { useTranslation } from 'react-i18next';
 import { Users, MessageSquare, HardDrive, Activity, Zap, Trash2 } from 'lucide-react';
@@ -126,29 +127,29 @@ const DashboardHome: React.FC<DashboardProps> = ({ documents, botConfig, user })
         <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-xl p-6 mb-6">
           <h2 className="text-xl font-bold text-slate-800 mb-4">{t('dashboard.onboarding.title')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <a href="/#/documents" className="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all group">
+            <Link to="/documents" className="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all group">
               <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                 <HardDrive size={20} />
               </div>
               <h3 className="font-bold text-slate-900 mb-1">{t('dashboard.onboarding.step1_title')}</h3>
               <p className="text-sm text-slate-600">{t('dashboard.onboarding.step1_desc')}</p>
-            </a>
+            </Link>
 
-            <a href="/#/test-chat" className="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-green-400 hover:shadow-md transition-all group">
+            <Link to="/test-chat" className="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-green-400 hover:shadow-md transition-all group">
               <div className="w-10 h-10 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                 <MessageSquare size={20} />
               </div>
               <h3 className="font-bold text-slate-900 mb-1">{t('dashboard.onboarding.step2_title')}</h3>
               <p className="text-sm text-slate-600">{t('dashboard.onboarding.step2_desc')}</p>
-            </a>
+            </Link>
 
-            <a href="/#/integration" className="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-purple-400 hover:shadow-md transition-all group">
+            <Link to="/integration" className="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-purple-400 hover:shadow-md transition-all group">
               <div className="w-10 h-10 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                 <Zap size={20} />
               </div>
               <h3 className="font-bold text-slate-900 mb-1">{t('dashboard.onboarding.step3_title')}</h3>
               <p className="text-sm text-slate-600">{t('dashboard.onboarding.step3_desc')}</p>
-            </a>
+            </Link>
           </div>
         </div>
       )}
