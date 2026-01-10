@@ -1,0 +1,5 @@
+-- Add user avatar fields
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_type VARCHAR(20) DEFAULT 'icon';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_icon VARCHAR(50);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_color VARCHAR(20);

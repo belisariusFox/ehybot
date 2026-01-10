@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+chroma/
+uploads/
+*.log
+.DS_Store
+
+

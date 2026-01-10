@@ -1,0 +1,62 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - ehybot-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/botnexus
+      - CHROMA_URL=http://chroma:8000
+      - UPLOAD_DIR=/app/uploads
+      # Add other env vars here or use .env file
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost,http://localhost:80}
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      - postgres
+      - chroma
+    networks:
+      - ehybot-network
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=botnexus
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ehybot-network
+
+  chroma:
+    image: chromadb/chroma:latest
+    volumes:
+      - chroma_data:/chroma/chroma
+    ports:
+      - "8000:8000"
+    networks:
+      - ehybot-network
+
+volumes:
+  postgres_data:
+  chroma_data:
+  uploads:
+
+networks:
+  ehybot-network:
+    driver: bridge

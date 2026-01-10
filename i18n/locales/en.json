@@ -1,0 +1,49 @@
+{
+    "sidebar": {
+        "sections": {
+            "workspace": "Workspace",
+            "tools": "Tools",
+            "account": "Account"
+        },
+        "menu": {
+            "dashboard": "Dashboard",
+            "knowledge_base": "Knowledge Base",
+            "bot_settings": "Bot Settings",
+            "test_chat": "Test Chat",
+            "integration": "Integration",
+            "backend_code": "Backend Code",
+            "subscription": "Subscription & Plans",
+            "profile": "Professional Profile"
+        },
+        "user": {
+            "default_name": "User",
+            "logout": "Logout"
+        }
+    },
+    "dashboard": {
+        "welcome": "Welcome back",
+        "bot_stats": "Here are the stats for {{name}}",
+        "bot_active": "Bot Active",
+        "stats": {
+            "total_conversations": "Total Conversations",
+            "today": "Today",
+            "documents": "Documents",
+            "tokens_used": "Tokens Used"
+        },
+        "recent_activity": {
+            "title": "Recent Activity",
+            "no_conversations": "No conversations yet",
+            "view_all": "View all conversations",
+            "clear_all": "Clear all",
+            "confirm_delete_one": "Are you sure you want to delete this conversation?",
+            "confirm_delete_all": "Are you sure you want to delete ALL conversations? This action cannot be undone."
+        },
+        "chart": {
+            "title": "Conversation Volume (Last 7 Days)"
+        }
+    },
+    "languages": {
+        "it": "IT",
+        "en": "EN"
+    }
+}
