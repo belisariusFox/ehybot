@@ -39,9 +39,8 @@ const MODELS = {
 
 // Plan to provider mapping
 const PLAN_PROVIDERS: Record<string, AIProvider> = {
-    basic: 'groq',      // €6.99/month
-    premium: 'deepseek', // €8.98/month (€6.99 + €1.99)
-    enterprise: 'deepseek', // Custom pricing
+    basic: 'groq',       // €13.99/month - Starter
+    premium: 'deepseek', // €19.99/month - Professional
 };
 
 /**
@@ -179,23 +178,13 @@ async function generateWithGroq(
  * Get pricing information for a provider and plan
  */
 export function getProviderPricing(provider: AIProvider, plan: string): { monthly: number; name: string } {
-    if (plan === 'free') {
-        return {
-            monthly: 0,
-            name: 'Free Plan',
-        };
-    }
-
-    if (provider === 'deepseek') {
-        return {
-            monthly: 8.98,
-            name: 'DeepSeek Premium',
-        };
-    }
-    return {
-        monthly: 6.99,
-        name: 'Groq Basic',
+    const pricing: Record<string, { monthly: number; name: string }> = {
+        free: { monthly: 0, name: 'Free' },
+        basic: { monthly: 13.99, name: 'Starter' },
+        premium: { monthly: 19.99, name: 'Professional' },
     };
+    
+    return pricing[plan] || pricing.free;
 }
 
 /**
@@ -205,6 +194,6 @@ export function isPlanCompatibleWithProvider(plan: string, provider: AIProvider)
     if (provider === 'groq') {
         return true; // All plans support Groq
     }
-    // DeepSeek only for premium and enterprise
-    return plan === 'premium' || plan === 'enterprise';
+    // DeepSeek only for premium
+    return plan === 'premium';
 }

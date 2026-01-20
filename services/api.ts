@@ -357,3 +357,58 @@ export async function exportAnalytics(format: 'json' | 'csv' = 'json', botId?: s
   if (botId) url += `&botId=${botId}`;
   return fetchAPI(url);
 }
+
+// Payments
+export interface PaymentProviders {
+  stripe: boolean;
+  paypal: boolean;
+}
+
+export interface PaymentSession {
+  url: string;
+  sessionId?: string;
+  orderId?: string;
+}
+
+export interface PaymentVerification {
+  provider: 'stripe' | 'paypal';
+  status: string;
+  planId: string | null;
+  amountPaid?: number | null;
+}
+
+export async function getPaymentProviders(): Promise<PaymentProviders> {
+  return fetchAPI('/api/payments/providers');
+}
+
+export async function createStripeSession(planId: string): Promise<PaymentSession> {
+  return fetchAPI('/api/payments/stripe/create-session', {
+    method: 'POST',
+    body: JSON.stringify({ planId }),
+  });
+}
+
+export async function createPayPalOrder(planId: string): Promise<PaymentSession> {
+  return fetchAPI('/api/payments/paypal/create-order', {
+    method: 'POST',
+    body: JSON.stringify({ planId }),
+  });
+}
+
+export async function capturePayPalPayment(orderId: string): Promise<{ success: boolean; message: string; planId?: string }> {
+  return fetchAPI('/api/payments/paypal/capture', {
+    method: 'POST',
+    body: JSON.stringify({ orderId }),
+  });
+}
+
+export async function verifyPayment(
+  provider: 'stripe' | 'paypal',
+  sessionId?: string,
+  orderId?: string
+): Promise<PaymentVerification> {
+  return fetchAPI('/api/payments/verify', {
+    method: 'POST',
+    body: JSON.stringify({ provider, sessionId, orderId }),
+  });
+}

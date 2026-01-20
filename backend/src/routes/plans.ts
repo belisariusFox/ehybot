@@ -9,66 +9,52 @@ const plansRoutes: FastifyPluginAsync = async (fastify) => {
             plans: [
                 {
                     id: 'free',
-                    name: 'Free Plan',
+                    name: 'Free',
                     price: 0,
                     currency: 'EUR',
                     interval: 'month',
                     features: [
-                        '1,000 messages/month',
-                        'Groq AI (llama-3.1-8b)',
-                        'Knowledge base (limited)',
-                        'Website crawler (1 per week)',
+                        '500 messaggi/mese',
+                        'Groq AI (Llama 3.1 8B)',
+                        '3 documenti max',
+                        'Crawler settimanale',
+                        'Branding EhyBot',
                     ],
                     aiProvider: 'groq',
                 },
                 {
                     id: 'basic',
-                    name: 'Basic Plan',
-                    price: 6.99,
+                    name: 'Starter',
+                    price: 13.99,
                     currency: 'EUR',
                     interval: 'month',
                     features: [
-                        '5,000 messages/month',
-                        'Groq AI (llama-3.3-70b)',
-                        'Knowledge base',
-                        'Website crawler',
-                        'Email support',
+                        '5.000 messaggi/mese',
+                        'Groq AI (Llama 3.3 70B)',
+                        'Knowledge base illimitata',
+                        'Website crawler giornaliero',
+                        'Supporto email',
+                        'Widget personalizzabile',
                     ],
                     aiProvider: 'groq',
                 },
-                // ...
                 {
                     id: 'premium',
-                    name: 'Premium Plan',
-                    price: 8.98,
+                    name: 'Professional',
+                    price: 19.99,
                     currency: 'EUR',
                     interval: 'month',
                     features: [
-                        '10,000 messages/month',
-                        'DeepSeek AI (premium model)',
-                        'All Basic features',
-                        'Priority support',
-                        'Advanced analytics',
+                        '15.000 messaggi/mese',
+                        'DeepSeek AI (reasoning avanzato)',
+                        'Tutte le feature Starter',
+                        'Analytics avanzate',
+                        'Supporto prioritario',
+                        'API access',
+                        'Multi-lingua automatico',
                     ],
                     aiProvider: 'deepseek',
                     recommended: true,
-                },
-                {
-                    id: 'enterprise',
-                    name: 'Enterprise Plan',
-                    price: null, // Custom pricing
-                    currency: 'EUR',
-                    interval: 'month',
-                    features: [
-                        'Unlimited messages',
-                        'DeepSeek AI',
-                        'All Premium features',
-                        'Dedicated support',
-                        'Custom integrations',
-                        'SLA guarantee',
-                    ],
-                    aiProvider: 'deepseek',
-                    contactSales: true,
                 },
             ],
         };
@@ -106,7 +92,7 @@ const plansRoutes: FastifyPluginAsync = async (fastify) => {
         const { plan, aiProvider } = request.body as { plan: string; aiProvider?: 'groq' | 'deepseek' };
 
         // Validate plan
-        if (!['basic', 'premium', 'enterprise'].includes(plan)) {
+        if (!['basic', 'premium'].includes(plan)) {
             return reply.code(400).send({ error: 'Invalid plan' });
         }
 

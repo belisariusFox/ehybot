@@ -10,6 +10,7 @@ import BackendExport from './pages/BackendExport';
 import Profile from './pages/Profile';
 import Settings from './pages/Settings';
 import Upgrade from './pages/Upgrade';
+import PaymentCallback from './pages/PaymentCallback';
 import Login from './pages/Login';
 import { BotConfig, Document, DocStatus, User } from './types';
 import { getAuthToken, getCurrentUser, getBots, getDocuments, createBot } from './services/api';
@@ -205,6 +206,10 @@ const App: React.FC = () => {
                 <Route
                   path="/upgrade"
                   element={<Upgrade />}
+                />
+                <Route
+                  path="/payment/callback"
+                  element={<PaymentCallback />}
                 />
               </Routes>
             </div>

@@ -30,3 +30,6 @@ deploy/ssl/*.pem
 deploy/ssl/*.key
 deploy/ssl/*.crt
 backups/
+
+# Ralph config (may contain API key)
+.cursor

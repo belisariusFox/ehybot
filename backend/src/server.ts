@@ -37,6 +37,7 @@ import { widgetRoutes } from './routes/widget.js';
 import { crawlerRoutes } from './routes/crawler.js';
 import plansRoutes from './routes/plans.js';
 import analyticsRoutes from './routes/analytics.js';
+import { paymentsRoutes } from './routes/payments.js';
 import db from './db/client.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -175,6 +176,7 @@ fastify.register(widgetRoutes);
 fastify.register(crawlerRoutes);
 fastify.register(plansRoutes, { prefix: '/api' });
 fastify.register(analyticsRoutes, { prefix: '/api' });
+fastify.register(paymentsRoutes);
 
 // Health check - Migliorato per produzione
 fastify.get('/health', async (request, reply) => {
