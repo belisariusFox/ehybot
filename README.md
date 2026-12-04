@@ -1,5 +1,7 @@
 # EhyBot - Piattaforma Chatbot Aziendale
 
+> solo una prova, niente di più.
+
 Piattaforma completa per creare e gestire chatbot aziendali basati su RAG (Retrieval Augmented Generation).
 
 ## 🎯 Caratteristiche
